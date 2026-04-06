@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalDee - คำนวณแคลอรี่และวางแผนอาหาร</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="img1.jpg" alt="CalDee">
+                    <span>CalDee</span>
+                </div>
+                <div class="auth-buttons">
+                    <a href="login.php" class="btn-login">เข้าสู่ระบบ</a>
+                    <a href="register.php" class="btn-register">สมัครสมาชิก</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.php" class="active">หน้าหลัก</a></li>
+                    <li><a href="calculator.php">คำนวณแคลอรี่</a></li>
+                    <li><a href="create-food.php">สร้างอาหาร</a></li>
+                    <li><a href="blog.php">บทความ</a></li>
+                    <li><a href="nutrition.php">ข้อมูลโภชนาการ</a></li>
+                    <li><a href="menu.php">เมนูอาหาร</a></li>
+                    <li><a href="contact.php">ติดต่อเรา</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ติดต่อลงโฆษณา</h1>
+            <p>ขนาด 1400 x 600 px</p>
+            <div class="hero-contact">
+                <p>📞 098-765-4321</p>
+                <p>✉️ caldee@gmail.com</p>
+                <p>📱 @caldee</p>
+                <p>LINE @caldee</p>
+            </div>
+        </div>
+        <div class="hero-slider">
+            <button class="slider-btn prev">❮</button>
+            <button class="slider-btn next">❯</button>
+        </div>
+    </section>
+
+    <!-- Food Categories -->
+    <section class="food-categories">
+        <h2>ประเภทข้อมูลอาหาร</h2>
+        <div class="categories-grid">
+            <div class="category-card">
+                <img src="https://via.placeholder.com/150x150" alt="อาหาร">
+                <h3>อาหาร</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://via.placeholder.com/150x150" alt="วัตถุดิบ">
+                <h3>วัตถุดิบ</h3>
+            </div>
+            <div class="category-card">
+                <img src="https://via.placeholder.com/150x150" alt="เครื่องดื่ม">
+                <h3>เครื่องดื่ม</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Calculator Section -->
+    <section class="calculator-section">
+        <h2>คำนวณแคลอรี่ ฟรี</h2>
+        <div class="calculator-grid">
+            <div class="calculator-card">
+                <img src="https://via.placeholder.com/200x200" alt="สร้างอาหาร">
+                <h3>สร้างอาหาร</h3>
+                <p>สนุกกับการสร้างข้อมูลโภชนาการ เพื่อวางแผนการกินของคุณ</p>
+                <a href="create-food.php" class="btn-start">START NOW</a>
+            </div>
+            <div class="calculator-card">
+                <img src="https://via.placeholder.com/200x200" alt="คำนวณแคลอรี่">
+                <h3>คำนวณแคลอรี่</h3>
+                <p>คำนวณปริมาณพลังงาน และ สารอาหารที่ต้องการต่อวัน</p>
+                <a href="calculator.php" class="btn-start">START NOW</a>
+            </div>
+            <div class="calculator-card">
+                <img src="https://via.placeholder.com/200x200" alt="ข้อมูลโภชนาการ">
+                <h3>ข้อมูลโภชนาการ</h3>
+                <p>ฐานข้อมูลโภชนาการ ข้อมูลแคลอรี่ ให้คุณได้สนุกกับการวางแผนการกิน</p>
+                <a href="nutrition.php" class="btn-start">START NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items -->
+    <section class="popular-items">
+        <h2>รายการยอดนิยม <span class="view-all">ทั้งหมด</span></h2>
+        <div class="items-grid">
+            <div class="item-card">
+                <span class="category-badge">อาหาร</span>
+                <h4>ฟักทอง</h4>
+                <p>พลังงานทั้งหมด 26 กิโลแคลอรี่</p>
+            </div>
+            <div class="item-card">
+                <span class="category-badge">อาหาร</span>
+                <h4>ปลา,แซลมอน</h4>
+                <p>พลังงานทั้งหมด 136 กิโลแคลอรี่</p>
+            </div>
+            <div class="item-card">
+                <span class="category-badge">เครื่องดื่ม</span>
+                <h4>กาแฟ, 3 in 1, มอคโคนา</h4>
+                <p>พลังงานทั้งหมด 82 กิโลแคลอรี่</p>
+            </div>
+            <div class="item-card">
+                <span class="category-badge">เครื่องดื่ม</span>
+                <h4>เวย์, โปรตีน, Cellucor</h4>
+                <p>พลังงานทั้งหมด 125 กิโลแคลอรี่</p>
+            </div>
+            <div class="item-card">
+                <span class="category-badge">วัตถุดิบ</span>
+                <h4>ปลา, ปลาแซลมอน, ท้องปลา</h4>
+                <p>พลังงานทั้งหมด 224 กิโลแคลอรี่</p>
+            </div>
+            <div class="item-card">
+                <span class="category-badge">วัตถุดิบ</span>
+                <h4>ปลา, ปลาแซลมอน, รมควัน</h4>
+                <p>พลังงานทั้งหมด 117 กิโลแคลอรี่</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LINE Section -->
+    <section class="line-section">
+        <h2>ค้นหาแคลอรี่ง่ายขึ้น ได้แล้ววันนี้</h2>
+        <p>เพียง Add Line Official ค้นหาได้มากกว่า 1000++ รายการ</p>
+        <a href="#" class="btn-line">@caldee</a>
+    </section>
+
+    <!-- Latest Articles -->
+    <section class="articles-section">
+        <h2>บทความล่าสุด <span class="view-all">ทั้งหมด</span></h2>
+        <div class="articles-grid">
+            <article class="article-card">
+                <img src="https://via.placeholder.com/300x200" alt="บทความ">
+                <h3>เคล็ดลับห่นสวย 2:1:1</h3>
+                <p>อาหารลดน้ำหนักมีหลายรูปแบบ ไม่ว่าจะเป็นการกินแบบ IF หรือการกินแบบ 2 : 1 : 1...</p>
+                <a href="#" class="btn-read-more">อ่านเพิ่มเติม</a>
+            </article>
+            <article class="article-card">
+                <img src="https://via.placeholder.com/300x200" alt="บทความ">
+                <h3>โยเกิร์ตแต่ละแบบ ต่างกันยังไง?</h3>
+                <p>ต่างทั้งเนื้อ รสชาติ และ… แคลอรี่!</p>
+                <a href="#" class="btn-read-more">อ่านเพิ่มเติม</a>
+            </article>
+            <article class="article-card">
+                <img src="https://via.placeholder.com/300x200" alt="บทความ">
+                <h3>วิธีเลิกกินหวาน ทำง่ายๆ ไม่ฝืนตัวเอง</h3>
+                <p>สำหรับใครที่ติดกินหวานจนเป็นนิสัยก็อย่ากังวลไป วันนี้ calforlife มี 8 วิธี...</p>
+                <a href="#" class="btn-read-more">อ่านเพิ่มเติม</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ที่อยู่</h4>
+                <p>19/1 ถ.เพชรเกษม  </p>
+                <p>แขวงหนองค้างพลู เขตหนองแขม</p>
+                <p>กรุงเทพมหานคร 10160</p>
+            </div>
+            <div class="footer-section">
+                <h4>เวลาทำการ</h4>
+                <p>วันอังคาร - วันเสาร์</p>
+                <p>8:00 - 18:00 น.</p>
+                <p>วันอาทิตย์ - วันจันทร์ - ปิด</p>
+            </div>
+            <div class="footer-section">
+                <h4>ลิงก์</h4>
+                <ul>
+                    <li><a href="#">ข้อตกลงและเงื่อนไข</a></li>
+                    <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2015 CalDee.com, All Rights Reserved.</p>
+            <p>Developed by Triam Enterprise Co.,Ltd AND Resolute Management Services CO.,LTD.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

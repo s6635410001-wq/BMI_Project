@@ -8,56 +8,69 @@ if (navToggle && navMenu) {
     });
 }
 
-// Slider functionality
-const prevBtn = document.querySelector('.slider-btn.prev');
-const nextBtn = document.querySelector('.slider-btn.next');
+// ===== SLIDER =====
 let currentSlide = 0;
-const totalSlides = 3;
+const slides = document.querySelectorAll('.slide');
+const prevBtn = document.querySelector('.prev');
+const nextBtn = document.querySelector('.next');
 
-if (prevBtn && nextBtn) {
-    prevBtn.addEventListener('click', () => {
-        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-        updateSlider();
-    });
+function showSlide(index) {
+    if (slides.length === 0) return;
 
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+}
+
+// ปุ่มถัดไป
+if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-        currentSlide = (currentSlide + 1) % totalSlides;
-        updateSlider();
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
     });
 }
 
-function updateSlider() {
-    // Update slider content here
-    console.log('Current slide:', currentSlide);
+// ปุ่มก่อนหน้า
+if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    });
 }
 
-// Smooth scroll for navigation links
+// auto slide
+if (slides.length > 0) {
+    setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }, 3000);
+}
+
+// ===== Smooth scroll =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
             e.preventDefault();
             target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
+                behavior: 'smooth'
             });
         }
     });
 });
 
-// Active Menu รองรับ php
+// ===== Active Menu =====
 document.addEventListener('DOMContentLoaded', () => {
-    const CurrentPage = window.location.pathname.split('/').pop();
+    const currentPage = window.location.pathname.split('/').pop();
 
-    const navLinks = document.querySelectorAll('.nav-menua a');
+    const navLinks = document.querySelectorAll('.nav-menu a');
 
-    navLinks.forEach(Link => {
-        const linkPage = Link.getAttribute('href');
+    navLinks.forEach(link => {
+        const linkPage = link.getAttribute('href');
 
-        if (linkPagePage === CurrentPage) {
+        if (linkPage === currentPage) {
             link.classList.add('active');
         }
     });
 
-    console.log('Calforlife webpage loaded');
+    console.log('CalDee loaded');
 });

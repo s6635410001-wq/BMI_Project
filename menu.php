@@ -43,7 +43,8 @@
             <div class="menu-filters">
                 <div class="filter-group">
                     <label for="mealType">เลือกมื้ออาหาร:</label>
-                    <select id="mealType" class="filter-select">
+                    <!-- เลือกมื้ออาหาร -->
+                    <select id="mealType" class="filter-select" ()">
                         <option value="">ทั้งหมด</option>
                         <option value="breakfast">อาหารเช้า</option>
                         <option value="lunch">อาหารกลางวัน</option>
@@ -54,7 +55,9 @@
 
                 <div class="filter-group">
                     <label for="goal">เลือกเป้าหมาย:</label>
-                    <select id="goal" class="filter-select">
+                    <!-- เลือกเป้าหมาย -->
+                    <select id="goal" class="filter-select" ()">
+                        <option value="">ทั้งหมด</option>
                         <option value="lose">ลดน้ำหนัก</option>
                         <option value="maintain">รักษาน้ำหนัก</option>
                         <option value="gain">เพิ่มน้ำหนัก</option>

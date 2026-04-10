@@ -34,15 +34,10 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>ติดต่อลงโฆษณา</h1>
-            <p>ขนาด 1400 x 600 px</p>
-            <div class="hero-contact">
-                <p>📞 098-765-4321</p>
-                <p>✉️ caldee@gmail.com</p>
-                <p>📱 @caldee</p>
-                <p>LINE @caldee</p>
-            </div>
+        <div class="hero-slider-images">
+            <img src="https://www.coppellyummythai.com/wp-content/uploads/2023/05/COPPELL_-Cover-1.jpg" class="slide active">
+            <img src="https://wallpapers.com/images/hd/fruits-and-vegetables-1920-x-1080-background-nrrbrp2aojrdahvg.jpg" class="slide">
+            <img src="https://img.freepik.com/premium-photo/pile-different-fruits-including-kiwi-kiwi-kiwi_1316263-213346.jpg?w=2000" class="slide">
         </div>
         <div class="hero-slider">
             <button class="slider-btn prev">❮</button>

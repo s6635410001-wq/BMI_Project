@@ -207,9 +207,12 @@ function displayMenus() {
     const mealType = document.getElementById('mealType').value;
     const goal = document.getElementById('goal').value;
 
+    console.log("mealType:", mealType);
+    console.log("goal:", goal);
+
     let filteredMenus = menuDatabase.filter(menu => {
         const matchesMeal = mealType === '' || menu.type === mealType;
-        const matchesGoal = menu.goal === goal;
+        const matchesGoal = goal === '' || menu.goal === goal;
         return matchesMeal && matchesGoal;
     });
 
@@ -290,10 +293,6 @@ function filterMenus() {
 
 // Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
-    // ตั้งค่า goal เริ่มต้น
-    document.getElementById('goal').value = 'lose';
     
-    // แสดงข้อมูลเริ่มต้น
-    displayMenus();
     displayWeeklyPlan();
 });

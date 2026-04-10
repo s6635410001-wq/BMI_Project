@@ -23,8 +23,8 @@
                 <ul class="nav-menu">
                     <li><a href="index.php">หน้าหลัก</a></li>
                     <li><a href="calculator.php">คำนวณแคลอรี่</a></li>
-                    <li><a href="create-food.php">สร้างอาหาร</a></li>
-                    <li><a href="blog.php" class="active">บทความ</a></li>
+                    <li><a href="create-food.php" class="active">สร้างอาหาร</a></li>
+                    <li><a href="blog.php">บทความ</a></li>
                     <li><a href="nutrition.php">ข้อมูลโภชนาการ</a></li>
                     <li><a href="menu.php">เมนูอาหาร</a></li>
                     <li><a href="contact.php">ติดต่อเรา</a></li>

@@ -33,6 +33,20 @@
         </nav>
     </header>
 
+    <button id="menuBtn" class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <a href="index.php">หน้าหลัก</a>
+        <a href="calculator.php">คำนวณแคลอรี่</a>
+        <a href="create-food.php">สร้างอาหาร</a>
+        <a href="blog.php">บทความ</a>
+        <a href="nutrition.php">ข้อมูลโภชนาการ</a>
+        <a href="menu.php">เมนูอาหาร</a>
+        <a href="contact.php">ติดต่อเรา</a>
+    </div>
+</div>
+
     <!-- Blog Section -->
     <section class="blog-section">
         <div class="blog-container">
@@ -95,5 +109,6 @@
     </footer>
 
     <script src="blog.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

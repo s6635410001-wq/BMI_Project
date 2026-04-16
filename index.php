@@ -19,6 +19,8 @@
                     <a href="login.php" class="btn-login">เข้าสู่ระบบ</a>
                     <a href="register.php" class="btn-register">สมัครสมาชิก</a>
                 </div>
+
+                <div class="fab-menu" id="fabMenu">
                 <ul class="nav-menu">
                     <li><a href="index.php" class="active">หน้าหลัก</a></li>
                     <li><a href="calculator.php">คำนวณแคลอรี่</a></li>
@@ -31,6 +33,22 @@
             </div>
         </nav>
     </header>
+
+<button id="menuBtn" class="menu-toggle active" onclick="toggleMenu()">
+    <span class="icon"></span>
+</button>
+
+<div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <a href="index.php">หน้าหลัก</a>
+        <a href="calculator.php">คำนวณแคลอรี่</a>
+        <a href="create-food.php">สร้างอาหาร</a>
+        <a href="blog.php">บทความ</a>
+        <a href="nutrition.php">ข้อมูลโภชนาการ</a>
+        <a href="menu.php">เมนูอาหาร</a>
+        <a href="contact.php">ติดต่อเรา</a>
+    </div>
+</div>
 
     <!-- Hero Section -->
     <section class="hero">

@@ -302,3 +302,56 @@
 
     box-shadow: 0 6px 15px rgba(0,0,0,0.25);
 }
+
+/* ปุ่ม ☰ */
+.menu-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #ff5500;
+    color: white;
+    font-size: 24px;
+
+    z-index: 9999;
+}
+
+/* overlay */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9998;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+/* กล่องเมนู */
+.mobile-menu-inner {
+    background: white;
+    width: 85%;
+    border-radius: 16px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ปุ่ม X */
+.menu-toggle.active {
+    transform: rotate(45deg);
+}

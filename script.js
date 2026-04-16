@@ -74,3 +74,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log('CalDee loaded');
 });
+
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    const btn = document.getElementById("menuBtn"); // ✅ ใช้ตัวเดียวกับ HTML
+
+    menu.classList.toggle("active");
+    btn.classList.toggle("active"); // 🔥 ตัวนี้สำคัญสุด
+}
+
+// กดพื้นหลังเพื่อปิด
+function closeMenu(e) {
+    if (e.target.id === "fabMenu") {
+        const menu = document.getElementById("fabMenu");
+        const btn = document.getElementById("fabBtn");
+
+        menu.classList.remove("active");
+        btn.classList.remove("active");
+    }
+}

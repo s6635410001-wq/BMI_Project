@@ -296,3 +296,13 @@ document.addEventListener('DOMContentLoaded', () => {
     
     displayWeeklyPlan();
 });
+
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    const btn = document.getElementById("menuBtn");
+
+    menu.classList.toggle("active");
+    btn.classList.toggle("active");
+
+    btn.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
+}

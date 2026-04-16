@@ -32,6 +32,20 @@
             </div>        
         </nav>
     </header>
+    </header>
+
+<!-- 🔥 เมนูมือถือ -->
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenu(event)">
+    <div class="mobile-menu-inner">
+        <a href="index.php">หน้าหลัก</a>
+        <a href="calculator.php">คำนวณแคลอรี่</a>
+        <a href="create-food.php">สร้างอาหาร</a>
+        <a href="blog.php">บทความ</a>
+        <a href="nutrition.php">ข้อมูลโภชนาการ</a>
+        <a href="menu.php">เมนูอาหาร</a>
+        <a href="contact.php">ติดต่อเรา</a>
+    </div>
+</div>
 
     <!-- Create Food Section -->
     <section class="create-food-section">
@@ -189,6 +203,17 @@
         </div>
     </footer>
 
-    <script src="create-food.js"></script>
+    <script src="script.js"></script>
+    <button class="menu-toggle" onclick="toggleMenu()" id="fabBtn">☰</button>
+
+<div class="fab-menu" id="fabMenu">
+    <a href="index.php">หน้าหลัก</a>
+    <a href="calculator.php">คำนวณแคลอรี่</a>
+    <a href="create-food.php">สร้างอาหาร</a>
+    <a href="blog.php">บทความ</a>
+    <a href="nutrition.php">ข้อมูลโภชนาการ</a>
+    <a href="menu.php">เมนูอาหาร</a>
+    <a href="contact.php">ติดต่อเรา</a>
+</div>
 </body>
 </html>

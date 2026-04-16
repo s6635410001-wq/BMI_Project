@@ -111,15 +111,15 @@ body {
 .nav-menu a {
     text-decoration: none;
     color: var(--text-light);
-    font-weight: 500;
-    font-size: 1.1rem;
+    font-weight: 600;
+    font-size: 1.25rem;
     transition: color 0.3s;
 }
 
 .nav-menu a:hover,
 .nav-menu a.active {
     color: var(--primary-color);
-    font-weight: 600;
+    font-weight: 800;
 }
 
 .auth-buttons {
@@ -829,6 +829,7 @@ body {
 /* ===== ปรับขนาด header สำหรับมือถือ ===== */
 @media (max-width: 768px) {
 
+
     /* ลดความสูง header */
      .nav-container {
         display: flex;
@@ -889,6 +890,7 @@ body {
         display: flex;
         overflow-x: auto;
         white-space: nowrap;
+        /* justify-content: center !important; */
         padding-left: 10px;
         gap: 12px;
     }
@@ -974,3 +976,213 @@ body {
     right: auto;
 }
 
+
+
+
+.fab-menu.active {
+    display: flex;
+}
+
+/* ซ่อนใน PC
+@media (min-width: 769px) {
+    .fab-container {
+        display: none;
+    }
+} */
+
+/* ===== ซ่อนเมนูเดิมบนมือถือ ===== */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none !important;
+    }
+}
+
+
+/* 🔥 ตัวนี้สำคัญมาก */
+.fab-menu.active {
+    display: flex !important;
+}
+
+/* ลิงก์เมนู */
+.fab-menu a {
+    text-decoration: none;
+    color: #333;
+    padding: 12px;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+/* hover */
+.fab-menu a:hover {
+    background: #ff5500;
+    color: white;
+}
+
+/* กล่องเมนู */
+.fab-menu-inner {
+    background: #fff;
+    width: 85%;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fab-menu-inner a {
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    background: #f5f5f5;
+}
+
+.fab-menu-inner a:hover {
+    background: #ff5500;
+    color: #fff;
+}
+
+/* เปิดเมนู */
+.fab-menu.active {
+    display: flex;
+}
+
+
+/* มือถือ */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* ซ่อนเมนูเดิม */
+    .nav-menu {
+        display: none;
+    }
+}
+
+/* ===== Overlay ===== */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+/* กล่องเมนู */
+.mobile-menu-inner {
+    background: white;
+    width: 85%;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 0px; 
+}
+
+.mobile-menu-inner a {
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    background: #f5f5f5;
+}
+
+.fab-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+body.menu-open::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+    pointer-events: none;  /* 🔥 สำคัญ */
+}
+
+/* ปรับพื้นฐาน */
+.nav-menu a {
+    text-decoration: none;
+    color: #666;
+    display: inline-block; /* สำคัญสำหรับ scale */
+    transition: all 0.25s ease;
+}
+
+/* 🎯 ตอนเอาเมาส์ไปชี้ */
+.nav-menu a:hover {
+    color: #ff5500;              /* สีส้ม */
+    background: none !important; /* ❌ ไม่มีพื้นหลัง */
+    transform: scale(1.12);      /* 🔥 เด้งขึ้น */
+}
+
+/* 🎯 หน้าปัจจุบัน */
+.nav-menu a.active {
+    color: #ff5500;
+    font-weight: 700;
+    background: none !important; /* ❌ ไม่มีพื้นหลัง */
+}
+
+
+
+
+
+/* ===== ICON 3 ขีด ===== */
+.menu-toggle .icon {
+    position: relative;
+    width: 22px;
+    height: 2px;
+    background: white;
+    display: block;
+}
+
+/* เส้นบน + ล่าง */
+.menu-toggle .icon::before,
+.menu-toggle .icon::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    background: white;
+    left: 0;
+    transition: 0.3s;
+}
+
+.menu-toggle .icon::before {
+    top: -7px;
+}
+
+.menu-toggle .icon::after {
+    top: 7px;
+}
+
+/* ===== ตอนกด → X ===== */
+.menu-toggle.active .icon {
+    background: transparent;
+}
+
+.menu-toggle.active .icon::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+
+.menu-toggle.active .icon::after {
+    transform: rotate(-45deg);
+    top: 0;
+}

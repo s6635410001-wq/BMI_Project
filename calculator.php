@@ -33,6 +33,21 @@
         </nav>
     </header>
 
+    <button id="menuBtn" class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<div id="mobileMenu" class="mobile-menu">
+    <div class="mobile-menu-inner">
+        <a href="index.php">หน้าหลัก</a>
+        <a href="calculator.php">คำนวณแคลอรี่</a>
+        <a href="create-food.php">สร้างอาหาร</a>
+        <a href="blog.php">บทความ</a>
+        <a href="nutrition.php">ข้อมูลโภชนาการ</a>
+        <a href="menu.php">เมนูอาหาร</a>
+        <a href="contact.php">ติดต่อเรา</a>
+    </div>
+</div>
+
+
     <!-- Calculator Section -->
     <section class="calculator-main">
         <div class="calculator-container">
@@ -298,5 +313,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <script src="calculator.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -302,7 +302,3 @@
     gap: 10px;
 }
 
-/* ปุ่ม X */
-.menu-toggle.active {
-    transform: rotate(45deg);
-}

@@ -34,8 +34,12 @@
         </nav>
     </header>
 
-<button id="menuBtn" class="menu-toggle active" onclick="toggleMenu()">
+<!-- <button id="menuBtn" class="menu-toggle active" onclick="toggleMenu()">
     <span class="icon"></span>
+</button> -->
+
+<button id="menuBtn" class="menu-toggle" onclick="toggleMenu()">
+    ☰
 </button>
 
 <div id="mobileMenu" class="mobile-menu">
@@ -63,43 +67,24 @@
         </div>
     </section>
 
-    <!-- Food Categories -->
-    <section class="food-categories">
-        <h2>ประเภทข้อมูลอาหาร</h2>
-        <div class="categories-grid">
-            <div class="category-card">
-                <img src="https://via.placeholder.com/150x150" alt="อาหาร">
-                <h3>อาหาร</h3>
-            </div>
-            <div class="category-card">
-                <img src="https://via.placeholder.com/150x150" alt="วัตถุดิบ">
-                <h3>วัตถุดิบ</h3>
-            </div>
-            <div class="category-card">
-                <img src="https://via.placeholder.com/150x150" alt="เครื่องดื่ม">
-                <h3>เครื่องดื่ม</h3>
-            </div>
-        </div>
-    </section>
-
     <!-- Free Calculator Section -->
     <section class="calculator-section">
         <h2>คำนวณแคลอรี่ ฟรี</h2>
         <div class="calculator-grid">
             <div class="calculator-card">
-                <img src="https://via.placeholder.com/200x200" alt="สร้างอาหาร">
+                <img src="https://media.istockphoto.com/id/912134330/photo/homemade-mexican-chicken-burrito-bowl-with-rice-beans-corn-tomato-avocado-spinach-taco-salad.jpg?s=170667a&w=0&k=20&c=4QqkE6WcDcQioz11cGDgEo65ZSiJKkReYSCEU-_XNMA=" alt="สร้างอาหาร">
                 <h3>สร้างอาหาร</h3>
                 <p>สนุกกับการสร้างข้อมูลโภชนาการ เพื่อวางแผนการกินของคุณ</p>
                 <a href="create-food.php" class="btn-start">START NOW</a>
             </div>
             <div class="calculator-card">
-                <img src="https://via.placeholder.com/200x200" alt="คำนวณแคลอรี่">
+                <img src="https://cdn.shopify.com/s/files/1/0026/3389/1909/files/What_are_calories.jpg?v=1683007218" alt="คำนวณแคลอรี่">
                 <h3>คำนวณแคลอรี่</h3>
                 <p>คำนวณปริมาณพลังงาน และ สารอาหารที่ต้องการต่อวัน</p>
                 <a href="calculator.php" class="btn-start">START NOW</a>
             </div>
             <div class="calculator-card">
-                <img src="https://via.placeholder.com/200x200" alt="ข้อมูลโภชนาการ">
+                <img src="https://www.sgethai.com/wp-content/uploads/2021/07/240126-content-five-food-groups.webp" alt="ข้อมูลโภชนาการ">
                 <h3>ข้อมูลโภชนาการ</h3>
                 <p>ฐานข้อมูลโภชนาการ ข้อมูลแคลอรี่ ให้คุณได้สนุกกับการวางแผนการกิน</p>
                 <a href="nutrition.php" class="btn-start">START NOW</a>
@@ -108,52 +93,57 @@
     </section>
 
     <!-- Popular Items -->
-    <section class="popular-items">
-        <h2>รายการยอดนิยม <span class="view-all">ทั้งหมด</span></h2>
-        <div class="items-grid">
-            <div class="item-card">
-                <span class="category-badge">อาหาร</span>
-                <h4>ฟักทอง</h4>
-                <p>พลังงานทั้งหมด 26 กิโลแคลอรี่</p>
-            </div>
-            <div class="item-card">
-                <span class="category-badge">อาหาร</span>
-                <h4>ปลา,แซลมอน</h4>
-                <p>พลังงานทั้งหมด 136 กิโลแคลอรี่</p>
-            </div>
-            <div class="item-card">
-                <span class="category-badge">เครื่องดื่ม</span>
-                <h4>กาแฟ, 3 in 1, มอคโคนา</h4>
-                <p>พลังงานทั้งหมด 82 กิโลแคลอรี่</p>
-            </div>
-            <div class="item-card">
-                <span class="category-badge">เครื่องดื่ม</span>
-                <h4>เวย์, โปรตีน, Cellucor</h4>
-                <p>พลังงานทั้งหมด 125 กิโลแคลอรี่</p>
-            </div>
-            <div class="item-card">
-                <span class="category-badge">วัตถุดิบ</span>
-                <h4>ปลา, ปลาแซลมอน, ท้องปลา</h4>
-                <p>พลังงานทั้งหมด 224 กิโลแคลอรี่</p>
-            </div>
-            <div class="item-card">
-                <span class="category-badge">วัตถุดิบ</span>
-                <h4>ปลา, ปลาแซลมอน, รมควัน</h4>
-                <p>พลังงานทั้งหมด 117 กิโลแคลอรี่</p>
+    <div class="carousel-container">
+        <button class="carousel-btn prev">❮</button>
+        <div class="items-wrapper">
+            <div class="items-grid">
+                <div class="item-card">
+                    <span class="category-badge">อาหาร</span>
+                    <h4>ฟักทอง</h4>
+                    <p>พลังงานทั้งหมด 26 กิโลแคลอรี่</p>
+                </div>
+                <div class="item-card">
+                    <span class="category-badge">อาหาร</span>
+                    <h4>ปลา,แซลมอน</h4>
+                    <p>พลังงานทั้งหมด 136 กิโลแคลอรี่</p>
+                </div>
+                <div class="item-card">
+                    <span class="category-badge">เครื่องดื่ม</span>
+                    <h4>กาแฟ, 3 in 1, มอคโคนา</h4>
+                    <p>พลังงานทั้งหมด 82 กิโลแคลอรี่</p>
+                </div>
+                <div class="item-card">
+                    <span class="category-badge">เครื่องดื่ม</span>
+                    <h4>เวย์, โปรตีน, Cellucor</h4>
+                    <p>พลังงานทั้งหมด 125 กิโลแคลอรี่</p>
+                </div>
+                <div class="item-card">
+                    <span class="category-badge">วัตถุดิบ</span>
+                    <h4>ปลา, ปลาแซลมอน, ท้องปลา</h4>
+                    <p>พลังงานทั้งหมด 224 กิโลแคลอรี่</p>
+                </div>
+                <div class="item-card">
+                    <span class="category-badge">วัตถุดิบ</span>
+                    <h4>ปลา, ปลาแซลมอน, รมควัน</h4>
+                    <p>พลังงานทั้งหมด 117 กิโลแคลอรี่</p>
+                </div>
             </div>
         </div>
-    </section>
+        <button class="carousel-btn next">❯</button>
+    </div>
+    <!-- </section> -->
 
     <!-- LINE Section -->
     <section class="line-section">
-        <h2>ค้นหาแคลอรี่ง่ายขึ้น ได้แล้ววันนี้</h2>
-        <p>เพียง Add Line Official ค้นหาได้มากกว่า 1000++ รายการ</p>
-        <a href="#" class="btn-line">@caldee</a>
+        <h2>คำนวณแคลอรี่ง่ายขึ้น ได้แล้ววันนี้</h2>
+        <p>เพียง Press @CalDee ด้านล่างเพื่อคํานวณได้เลย</p>
+        <a href="calculator.php" class="btn-line">@CalDee</a>
     </section>
 
     <!-- Latest Articles -->
     <section class="articles-section">
-        <h2>บทความล่าสุด <span class="view-all">ทั้งหมด</span></h2>
+        <!-- <h2>บทความล่าสุด <span class="view-all">ทั้งหมด</span></h2> -->
+        <h2>บทความล่าสุด <a href="blog.php" class="view-all">ทั้งหมด</a></h2>
         <div class="articles-grid">
             <article class="article-card">
                 <img src="https://via.placeholder.com/300x200" alt="บทความ">

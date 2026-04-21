@@ -346,7 +346,7 @@ body {
 }
 
 .items-grid {
-    display: grid;
+
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
 }
@@ -553,7 +553,7 @@ body {
         justify-content: flex-start;
         padding: 0.8rem 1rem;
     }
-}
+} 
 
     .nav-menu li {
         margin: 0;
@@ -791,18 +791,18 @@ body {
 
 /* ===== FIX NAVBAR LAYOUT ===== */
 .nav-container {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+    display: flex ;
+    align-items: center ;
+    justify-content: center;
     flex-wrap: wrap;
 }
 
 /* เมนูลงบรรทัดล่าง */
 .nav-menu {
-    width: 100% !important;
-    display: flex !important;
+    width: 100% ;
+    display: flex ;
     justify-content: center !important;
-    margin-top: 10px;
+    margin: 0 auto;
 }
 
 /* ปุ่มไปขวาบน */
@@ -812,19 +812,7 @@ body {
     gap: 1rem;
 }
 
-/* ===== Mobile: จัดปุ่มให้อยู่กึ่งกลาง ===== 
-@media (max-width: 768px) {
-    .auth-buttons {
-        width: 100%;
-        justify-content: center !important;
-        margin-top: 10px;
-    }
 
-    .nav-container {
-        flex-direction: column;
-        align-items: center;
-    }
-}*/
 
 /* ===== ปรับขนาด header สำหรับมือถือ ===== */
 @media (max-width: 768px) {
@@ -872,28 +860,15 @@ body {
         gap: 0.5rem;
     }
 
-    /* ให้เมนูลงไปข้างล่างเหมือนเดิม
-    .nav-menu {
-        width: 100%;
-        margin-top: 8px;
-        justify-content: flex-start;
-        display: flex;
-        gap: 16rem;
-        padding: 0.5rem 10px;
-        scroll-behavior: smooth;
-        overflow-x: auto;
-        padding-left: 10px;
-        white-space: nowrap;
-    } */
 }
-     .nav-menu {
+    .nav-menu {
         display: flex;
         overflow-x: auto;
         white-space: nowrap;
-        /* justify-content: center !important; */
+        justify-content: center; 
         padding-left: 10px;
         gap: 12px;
-    }
+    }  
 
     .nav-menu a {
         font-size: 0.8rem !important;    
@@ -982,13 +957,13 @@ body {
 .fab-menu.active {
     display: flex;
 }
-
-/* ซ่อนใน PC
+ 
+/* ซ่อนใน PC */
 @media (min-width: 769px) {
     .fab-container {
         display: none;
     }
-} */
+} 
 
 /* ===== ซ่อนเมนูเดิมบนมือถือ ===== */
 @media (max-width: 768px) {
@@ -1143,46 +1118,156 @@ body.menu-open::after {
 
 
 
-/* ===== ICON 3 ขีด ===== */
-.menu-toggle .icon {
-    position: relative;
-    width: 22px;
-    height: 2px;
-    background: white;
-    display: block;
+/* ปุ่ม ☰ */
+.menu-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: #ff5500;
+    color: white;
+    font-size: 24px;
+
+    z-index: 9999;
 }
 
-/* เส้นบน + ล่าง */
-.menu-toggle .icon::before,
-.menu-toggle .icon::after {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 2px;
+/* overlay */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9998;
+}
+
+.mobile-menu.active {
+    display: flex;
+}
+
+/* กล่องเมนู */
+.mobile-menu-inner {
     background: white;
-    left: 0;
+    width: 85%;
+    border-radius: 16px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ===== FIX NAVBAR SIZE ===== */
+.nav-top,
+.nav-menu {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+/* ===== CAROUSEL ===== */
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 4rem auto; /* เว้นระยะห่าง บน-ล่าง */
+    padding: 0 50px;   /* สำคัญ: เว้นที่ว่างซ้าย-ขวาเพื่อให้ปุ่มลูกศรวางได้โดยไม่ทับเนื้อหา */
+    margin-bottom: 80px;
+}
+
+.items-wrapper {
+    overflow: hidden;
+    width: 100%;
+    border-radius: 8px;
+}
+
+.items-grid {
+    display: flex;
+    gap: 20px;
+    /* transition: transform 0.5s ease-in-out; */
+}
+
+/* card fix width */
+.item-card {
+    min-width: calc(33.33% - 14px); /* หรือตามที่คุณตั้งไว้ */
+    flex-shrink: 0;
+}
+
+/* ปุ่ม */
+.carousel-btn {
+    position: absolute;
+    top: 50%;               /* ให้อยู่กึ่งกลางแนวตั้ง */
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary-color); /* ใช้สีส้มที่คุณตั้งไว้ */
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.carousel-btn:hover {
+    background-color: #200404; /* สีน้ำตาลเข้มตอน hover */
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ปุ่มซ้าย (Prev) */
+.carousel-btn.prev {
+    left: 0 !important;   /* บังคับให้อยู่ซ้ายสุดของ container */
+    right: auto !important; /* ยกเลิกค่า right ถ้ามีค้างอยู่ */
+}
+
+/* ปุ่มขวา (Next) */
+.carousel-btn.next {
+    right: 0 !important;  /* บังคับให้อยู่ขวาสุดของ container */
+    left: auto !important;  /* ยกเลิกค่า left ถ้ามีค้างอยู่ */
+}
+
+/* ปรับแต่ง Card ให้ขนาดคงที่เพื่อให้คำนวณการเลื่อนได้แม่นยำ */
+.item-card {
+    min-width: calc(33.33% - 14px); /* แสดง 3 อันต่อหน้า (ลบช่องว่าง gap) */
+    flex-shrink: 0;
+}
+
+/* ปรับจำนวน Card ตามขนาดหน้าจอ */
+@media (max-width: 768px) {
+    .item-card {
+        min-width: calc(100% - 0px); /* มือถือโชว์ 1 อัน */
+    }
+    .carousel-container {
+        padding: 0 40px; /* ลดพื้นที่ปุ่มบนมือถือ */
+    }
+}
+
+/* ตกแต่งลิงก์ 'ทั้งหมด' */
+.view-all {
+    font-size: 0.9rem;
+    color: var(--primary-color); /* ใช้สีส้มที่คุณตั้งไว้ */
+    cursor: pointer;
+    text-decoration: none; /* เอาเส้นใต้ตอนปกติออก */
     transition: 0.3s;
 }
 
-.menu-toggle .icon::before {
-    top: -7px;
+.view-all:hover {
+    text-decoration: underline; /* ให้มีเส้นใต้เมื่อเอาเมาส์ไปชี้ */
+    color: #200404; /* เปลี่ยนสีเป็นน้ำตาลเข้มตอน hover ให้ดูมีลูกเล่น */
 }
 
-.menu-toggle .icon::after {
-    top: 7px;
-}
 
-/* ===== ตอนกด → X ===== */
-.menu-toggle.active .icon {
-    background: transparent;
-}
-
-.menu-toggle.active .icon::before {
-    transform: rotate(45deg);
-    top: 0;
-}
-
-.menu-toggle.active .icon::after {
-    transform: rotate(-45deg);
-    top: 0;
-}

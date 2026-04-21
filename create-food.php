@@ -32,7 +32,7 @@
             </div>        
         </nav>
     </header>
-    </header>
+    
 
 <!-- 🔥 เมนูมือถือ -->
 <div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenu(event)">
@@ -119,7 +119,8 @@
                             <textarea id="notes" placeholder="เช่น ทำจากวัตถุดิบ..." rows="3"></textarea>
                         </div>
 
-                        <button type="submit" class="btn-submit" onclick="addFoodItem(event) ">บันทึกอาหาร</button>
+                        <!-- <button type="submit" class="btn-submit" onclick="addFoodItem(event) ">บันทึกอาหาร</button> -->
+                         <button type="submit" class="btn-submit">บันทึกอาหาร</button>
                     </form>
                 </div>
 
@@ -204,7 +205,10 @@
     </footer>
 
     <script src="script.js"></script>
-    <button class="menu-toggle" onclick="toggleMenu()" id="fabBtn">☰</button>
+    
+<button id="menuBtn" class="menu-toggle" onclick="toggleMenu()">
+    ☰
+</button>
 
 <div class="fab-menu" id="fabMenu">
     <a href="index.php">หน้าหลัก</a>

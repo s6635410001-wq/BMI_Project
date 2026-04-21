@@ -4,15 +4,14 @@ let foodItems = [];
 // โหลดข้อมูลจาก mysql
 function loadFoodItems() {
     fetch('get_food.php')
-    .then(Response => Response.json())
+    .then(response => response.json())
     .then(data => {
+        console.log("ข้อมูลที่ดึงมาได้:", data); // เพิ่มบรรทัดนี้เพื่อเช็คใน Console
         foodItems = data;
         displayFoodList();
         updateDailySummary();
     })
-    .catch(error => {
-        console.error('เกิดข้อผิดพลาดในการโหลดข้อมูลอาหาร:', error);
-    });
+    .catch(error => console.error('Error:', error));
 }
 
 
@@ -150,25 +149,25 @@ function displayFoodList() {
         return;
     }
 
-    foodList.innerHTML = filteredItems.map(item => `
-        <div class="food-item">
-            <div class="food-item-info">
-                <div class="food-item-name">${item.name}</div>
-                <div class="food-item-details">
-                    <span>📅 ${new Date(item.created_at).toLocaleDateString('th-TH')}</span>
-                    <span>⚡ ${item.calories} kcal</span>
-                    <span>🥩 ${item.protein}g</span>
-                    <span>🍞 ${item.carbs}g</span>
-                    <span>🧈 ${item.fat}g</span>
-                </div>
-            </div>
-            <div class="food-item-actions">
-                <button class="btn-edit" onclick="editFood(${item.id})">แก้ไข</button>
-                <button class="btn-delete" onclick="deleteFood(${item.id})">ลบ</button>
-            </div>
-        </div>
-    `).join('');
-}
+//     foodList.innerHTML = filteredItems.map(item => `
+//         <div class="food-item">
+//             <div class="food-item-info">
+//                 <div class="food-item-name">${item.name}</div>
+//                 <div class="food-item-details">
+//                     <span>📅 ${new Date(item.created_at).toLocaleDateString('th-TH')}</span>
+//                     <span>⚡ ${item.calories} kcal</span>
+//                     <span>🥩 ${item.protein}g</span>
+//                     <span>🍞 ${item.carbs}g</span>
+//                     <span>🧈 ${item.fat}g</span>
+//                 </div>
+//             </div>
+//             <div class="food-item-actions">
+//                 <button class="btn-edit" onclick="editFood(${item.id})">แก้ไข</button>
+//                 <button class="btn-delete" onclick="deleteFood(${item.id})">ลบ</button>
+//             </div>
+//         </div>
+//     `).join('');
+// }
 
 // ฟังก์ชันอัปเดตสรุปประจำวัน
 function updateDailySummary() {
@@ -241,4 +240,16 @@ function toggleMenu() {
     btn.classList.toggle("active");
 
     btn.innerHTML = menu.classList.contains("active") ? "✖" : "☰";
+    }
 }
+
+const foodData = {
+    name: foodName,
+    calories: calories,
+    protein: protein,
+    carbs: carbs,
+    fat: fat,
+    category: category,
+    servingSize: document.getElementById('servingSize').value, // เพิ่มให้ครบตามฐานข้อมูลต้องการ
+    mealDate: document.getElementById('mealDate').value
+};
